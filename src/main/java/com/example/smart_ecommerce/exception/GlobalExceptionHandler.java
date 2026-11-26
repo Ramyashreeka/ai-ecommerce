@@ -17,8 +17,15 @@ public class GlobalExceptionHandler {
 	}
 	
 	@ExceptionHandler(ProductNotFoundException.class)
-	public ErrorResponse handleProductNotFoundException(ProductNotFoundException ex) {
-		return new ErrorResponse(404, ex.getMessage(), java.time.LocalDateTime.now().toString());
+	public ResponseEntity<ErrorResponse> handleProductNotFoundException(ProductNotFoundException ex) {
+
+	    ErrorResponse error = new ErrorResponse(
+	        404,
+	        ex.getMessage(),
+	        java.time.LocalDateTime.now().toString()
+	    );
+
+	    return ResponseEntity.status(HttpStatus.NOT_FOUND).body(error);
 	}
 	
 	@ExceptionHandler(CategoryNotFoundException.class)

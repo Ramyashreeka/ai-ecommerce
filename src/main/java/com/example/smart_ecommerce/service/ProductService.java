@@ -170,8 +170,8 @@ public class ProductService {
 			response.setCategory(categoryResponse);
 		}
 		
-		
 		return response;//storing changes to mysql
 		
 	}
+	
 }
